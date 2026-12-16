@@ -89,7 +89,7 @@ describe('Nearby transit calculations', () => {
   ]
 
   it('lists nearby YouBike stations individually within 5-minute walk sorted by distance', () => {
-    const nearby = findNearbyBikeStations({ lat: 25.02914, lng: 121.53564 }, sampleBikes, 5, 5)
+    const nearby = findNearbyBikeStations({ lat: 25.02914, lng: 121.53564 }, sampleBikes)
     expect(nearby).toHaveLength(2)
     expect(nearby[0].name).toBe('大安森林公園南側')
     expect(nearby[0].returnDocks).toBe(20)

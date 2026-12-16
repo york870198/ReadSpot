@@ -36,7 +36,6 @@ export function findNearbyBikeStations(
   spotCoords: { lat: number; lng: number },
   stations: BikeStationRecord[],
   maxWalkingMinutes = 5,
-  limit = 5,
 ): NearbyBikeStation[] {
   const maxDistance = maxWalkingMinutes * WALKING_METERS_PER_MINUTE
 
@@ -64,7 +63,7 @@ export function findNearbyBikeStations(
 
   const withinWalkingRange = enriched.filter((s) => s.distanceMeters <= maxDistance)
   if (withinWalkingRange.length > 0) {
-    return withinWalkingRange.slice(0, limit)
+    return withinWalkingRange
   }
 
   // Fallback to closest 2 stations within 700m if none within 5 min

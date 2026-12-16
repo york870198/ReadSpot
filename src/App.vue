@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { BookMarked, List, Map as MapIcon } from 'lucide-vue-next'
 import { useReadSpotStore } from './stores/useReadSpotStore'
 import DataStatusBanner from './components/DataStatusBanner.vue'
@@ -13,9 +13,14 @@ const mobileView = ref<'list' | 'map'>('list')
 const mobileDrawerOpen = ref(false)
 const mapComponentRef = ref<InstanceType<typeof SpotMap> | null>(null)
 
+let clockTimer: number | undefined
+
 onMounted(() => {
   store.loadData()
+  clockTimer = window.setInterval(store.updateNow, 60_000)
 })
+
+onBeforeUnmount(() => window.clearInterval(clockTimer))
 
 function handleSelectSpot(spotId: string): void {
   store.selectSpot(spotId)

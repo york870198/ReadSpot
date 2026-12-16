@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import {
   buildReadingSpots,
@@ -47,8 +47,11 @@ const DEFAULT_FILTER: TripFilter = {
 
 export const useReadSpotStore = defineStore('readspot', () => {
   const spots = ref<ReadingSpot[]>([])
-  const bikeStations = ref<BikeStationRecord[]>([])
+  const bikeStations = shallowRef<BikeStationRecord[]>([])
   const mrtStations = getMrtStations()
+
+  const now = ref(new Date())
+  let latestRequestId = 0
 
   const isLoading = ref(false)
   const dataMode = ref<Exclude<DataMode, 'mock'>>('live')
@@ -69,11 +72,9 @@ export const useReadSpotStore = defineStore('readspot', () => {
     return ['全部行政區', ...Array.from(set)]
   })
 
-  const enrichedSpots = computed<EnrichedReadingSpot[]>(() => {
-    const now = new Date()
-    const hours = filterValidation.value.valid ? tripFilter.value.intendedHours : 2
-
-    return spots.value.map((baseSpot) => {
+  // Kept apart from enrichedSpots so typing and the clock tick do not redo every distance
+  const spotsWithTransit = computed(() =>
+    spots.value.map((baseSpot) => {
       const userReports = demoUserReportsBySpot.value[baseSpot.id] ?? []
       const mergedReports = [...userReports, ...baseSpot.crowdReports]
       const latestCrowdLevel: CrowdLevel | null =
@@ -93,19 +94,20 @@ export const useReadSpotStore = defineStore('readspot', () => {
         },
       }
 
-      const nearbyBikeStations = findNearbyBikeStations(spot, bikeStations.value, 5, 5)
+      const nearbyBikeStations = findNearbyBikeStations(spot, bikeStations.value)
       const nearestMrtStation = findNearestMrtStation(spot, mrtStations)
-      const closingWarning = evaluateClosingWarning(spot.schedule, hours, now)
       const totalNearbyReturnDocks = nearbyBikeStations.reduce((sum, s) => sum + s.returnDocks, 0)
 
-      return {
-        spot,
-        closingWarning,
-        nearbyBikeStations,
-        nearestMrtStation,
-        totalNearbyReturnDocks,
-      }
-    })
+      return { spot, nearbyBikeStations, nearestMrtStation, totalNearbyReturnDocks }
+    }),
+  )
+
+  const enrichedSpots = computed<EnrichedReadingSpot[]>(() => {
+    const hours = filterValidation.value.valid ? tripFilter.value.intendedHours : 2
+    return spotsWithTransit.value.map((item) => ({
+      ...item,
+      closingWarning: evaluateClosingWarning(item.spot.schedule, hours, now.value),
+    }))
   })
 
   const filteredSpots = computed<EnrichedReadingSpot[]>(() => {
@@ -162,13 +164,22 @@ export const useReadSpotStore = defineStore('readspot', () => {
     return enrichedSpots.value.find((item) => item.spot.id === selectedSpotId.value) ?? null
   })
 
+  function updateNow(): void {
+    now.value = new Date()
+  }
+
   async function loadData(options?: { forceRefresh?: boolean }): Promise<void> {
+    const requestId = ++latestRequestId
     isLoading.value = true
     try {
       const feed = await fetchOpenDataFeed({
         forceRefresh: options?.forceRefresh,
         simulateFailure: simulateApiFailure.value,
       })
+      // A newer load has started: its result wins, whatever order the responses arrive in
+      if (requestId !== latestRequestId) return
+
+      updateNow()
       bikeStations.value = feed.stations
       spots.value = buildReadingSpots(feed)
       dataMode.value = feed.dataMode
@@ -180,7 +191,7 @@ export const useReadSpotStore = defineStore('readspot', () => {
         selectedSpotId.value = spots.value[0].id
       }
     } finally {
-      isLoading.value = false
+      if (requestId === latestRequestId) isLoading.value = false
     }
   }
 
@@ -259,6 +270,7 @@ export const useReadSpotStore = defineStore('readspot', () => {
     enrichedSpots,
     filteredSpots,
     selectedEnrichedSpot,
+    updateNow,
     loadData,
     toggleSimulateFailure,
     retryLiveConnection,

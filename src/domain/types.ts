@@ -11,6 +11,7 @@ export interface OperatingWindow {
 export interface WeeklySchedule {
   weekday: OperatingWindow // Tue - Sat
   sunMon: OperatingWindow // Sun - Mon
+  closedDates?: string[] // YYYY-MM-DD, Taipei time
 }
 
 export interface LibraryAreaSeat {
@@ -34,8 +35,8 @@ export interface SeatAvailability {
 
 export interface ClosingWarning {
   severity: 'none' | 'closing-soon' | 'exceeds-stay' | 'closed'
-  openTimeLabel: string
-  closeTimeLabel: string
+  openTimeLabel: string | null // null when closed all day
+  closeTimeLabel: string | null
   message: string
 }
 

@@ -37,6 +37,17 @@ export function evaluateClosingWarning(
   intendedHours: number,
   now: Date = new Date(),
 ): ClosingWarning {
+  // sv-SE formats dates as YYYY-MM-DD
+  const today = now.toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' })
+  if (schedule.closedDates?.includes(today)) {
+    return {
+      severity: 'closed',
+      openTimeLabel: null,
+      closeTimeLabel: null,
+      message: '今日休館（國定假日或圖書整理清潔日），仍列出供預先規劃',
+    }
+  }
+
   const { dayOfWeek, minutesOfDay } = getTaipeiTimeParts(now)
   const isSunOrMon = dayOfWeek === 0 || dayOfWeek === 1
   const window = isSunOrMon ? schedule.sunMon : schedule.weekday

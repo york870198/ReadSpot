@@ -101,7 +101,9 @@ const emit = defineEmits<{
         <div>
           <div>{{ item.closingWarning.message }}</div>
           <div class="mt-0.5 text-[11px] opacity-80">
-            今日開放時段：{{ item.closingWarning.openTimeLabel }}–{{ item.closingWarning.closeTimeLabel }}
+            <template v-if="item.closingWarning.openTimeLabel">
+              今日開放時段：{{ item.closingWarning.openTimeLabel }}–{{ item.closingWarning.closeTimeLabel }}
+            </template>
             <template v-if="item.spot.priceHint"> · {{ item.spot.priceHint }}</template>
           </div>
         </div>
@@ -132,8 +134,11 @@ const emit = defineEmits<{
           class="rounded-2xl border border-[#D8E5DF] bg-[#F4F9F6] p-3.5"
         >
           <div class="flex items-baseline justify-between">
-            <span class="text-xs font-medium text-[#3B594F]">全館即時剩餘座位合計</span>
-            <div class="tabular-nums text-2xl font-bold text-[#1F5143]">
+            <span class="text-xs font-medium text-[#3B594F]">
+              {{ item.spot.seatAvailability.dataMode === 'fallback' ? '快照' : '即時' }}自習座位合計
+              <span class="block text-[10px] font-normal">不含討論室、視聽與電腦區</span>
+            </span>
+            <div class="tabular-nums shrink-0 text-2xl font-bold text-[#1F5143]">
               {{ item.spot.seatAvailability.freeCount }}
               <span class="text-sm font-medium text-[#5C756C]">
                 / {{ item.spot.seatAvailability.totalCount }} 席
@@ -219,7 +224,13 @@ const emit = defineEmits<{
               <Bike class="h-4 w-4 text-[#A66E24]" />
               周邊 YouBike 2.0 站點（可還車空柱）
             </span>
-            <span class="text-[11px] text-[#6C665B]">逐站列出供自行判斷</span>
+            <span class="text-[11px] text-[#6C665B]">
+              {{
+                item.nearbyBikeStations.length > 5
+                  ? `列出最近 5 站，共 ${item.nearbyBikeStations.length} 站`
+                  : '逐站列出供自行判斷'
+              }}
+            </span>
           </div>
 
           <div
@@ -231,7 +242,7 @@ const emit = defineEmits<{
 
           <ul v-else class="space-y-2">
             <li
-              v-for="st in item.nearbyBikeStations"
+              v-for="st in item.nearbyBikeStations.slice(0, 5)"
               :key="st.sno"
               class="flex items-center justify-between gap-3 rounded-xl border border-[#E5DCCB] bg-[#FFFDF9] px-3.5 py-2.5"
             >

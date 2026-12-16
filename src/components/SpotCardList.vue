@@ -127,7 +127,9 @@ const emit = defineEmits<{
                 /{{ item.spot.seatAvailability.totalCount }}
               </span>
             </div>
-            <div class="mt-0.5 text-[10px] font-medium">即時空位</div>
+            <div class="mt-0.5 text-[10px] font-medium">
+              {{ item.spot.seatAvailability.dataMode === 'fallback' ? '快照空位' : '即時空位' }}
+            </div>
           </div>
 
           <div

@@ -1,4 +1,6 @@
 import libraryBranchesRaw from '../data/libraryBranches.json'
+// shortcut: official closed dates end at 2027-12-31, add 2028 from tpml.gov.taipei (開館資訊) when published
+import libraryClosedDates from '../data/libraryClosedDates.json'
 import mockCommunitySpotsRaw from '../data/mockCommunitySpots.json'
 import mrtStationsRaw from '../data/mrtStations.json'
 import fallbackSnapshotRaw from '../data/fallbackSnapshot.json'
@@ -21,6 +23,7 @@ interface RawLibraryBranch {
   lat: number
   lng: number
   hasLiveSeatFeed: boolean
+  studyAreaIds?: number[]
   features: string[]
   schedule: WeeklySchedule
 }
@@ -251,7 +254,7 @@ export async function fetchOpenDataFeed(options?: {
       dataMode: 'live',
       seatsLive,
       youbikeLive,
-      fetchedAt: seatsLive ? seatsOutcome.value.fetchedAt : new Date().toISOString(),
+      fetchedAt: seatsLive ? seatsOutcome.value.fetchedAt : snapshot.capturedAt,
       sourceLabel: `部分即時連線（${livePart}即時；${fallbackPart}使用快照）`,
       warningMessage: `${fallbackPart}暫時無法連線（${failedReason}），已局部降級為內建快照；${livePart}仍維持即時資料。`,
     }
@@ -287,9 +290,11 @@ export function buildReadingSpots(feed: LiveFeedResult, now: Date = new Date()):
 
   const librarySpots: ReadingSpot[] = branches.map((b) => {
     const branchAreas = areasByBranch.get(b.branchKey) ?? []
-    const hasFeed = b.hasLiveSeatFeed && branchAreas.length > 0
-    const freeCount = hasFeed ? branchAreas.reduce((sum, a) => sum + a.freeCount, 0) : null
-    const totalCount = hasFeed ? branchAreas.reduce((sum, a) => sum + a.totalCount, 0) : null
+    // Totals count study seats only, not discussion rooms, AV booths or PC desks
+    const studyAreas = branchAreas.filter((a) => b.studyAreaIds?.includes(a.areaId))
+    const hasFeed = b.hasLiveSeatFeed && studyAreas.length > 0
+    const freeCount = hasFeed ? studyAreas.reduce((sum, a) => sum + a.freeCount, 0) : null
+    const totalCount = hasFeed ? studyAreas.reduce((sum, a) => sum + a.totalCount, 0) : null
 
     return {
       id: b.id,
@@ -302,7 +307,7 @@ export function buildReadingSpots(feed: LiveFeedResult, now: Date = new Date()):
       sourceType: 'official-library',
       hasLiveSeatFeed: hasFeed,
       features: b.features,
-      schedule: b.schedule,
+      schedule: { ...b.schedule, closedDates: libraryClosedDates },
       seatAvailability: {
         kind: hasFeed ? 'official-live' : 'crowd-only',
         freeCount,

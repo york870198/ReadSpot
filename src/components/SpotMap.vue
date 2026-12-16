@@ -22,7 +22,8 @@ const markersById = new Map<string, L.CircleMarker>()
 function buildSeatSummary(item: EnrichedReadingSpot): string {
   const { seatAvailability, sourceType } = item.spot
   if (seatAvailability.kind === 'official-live') {
-    return `即時空位 ${seatAvailability.freeCount}/${seatAvailability.totalCount}`
+    const label = seatAvailability.dataMode === 'fallback' ? '快照空位' : '即時空位'
+    return `${label} ${seatAvailability.freeCount}/${seatAvailability.totalCount}`
   }
   const label = crowdLevelLabel(seatAvailability.latestCrowdLevel)
   return sourceType === 'mock-community' ? `模擬測試點 · ${label}` : `北市圖分館 · ${label}`
@@ -94,7 +95,15 @@ onMounted(() => {
 
 watch(
   () => [props.items, props.selectedSpotId] as const,
-  ([, nextSelectedId], [, prevSelectedId]) => {
+  ([nextItems, nextSelectedId], [prevItems, prevSelectedId]) => {
+    // Redrawing closes an open popup, so skip it when only closing times changed (every minute)
+    if (
+      nextSelectedId === prevSelectedId &&
+      nextItems.length === prevItems.length &&
+      nextItems.every((item, i) => item.spot === prevItems[i].spot)
+    ) {
+      return
+    }
     renderMarkers()
     if (map && nextSelectedId && nextSelectedId !== prevSelectedId) {
       const target = props.items.find((i) => i.spot.id === nextSelectedId)

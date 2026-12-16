@@ -8,6 +8,7 @@
     "lat": 25.02914,
     "lng": 121.53564,
     "hasLiveSeatFeed": true,
+    "studyAreaIds": [3210, 3211],
     "features": ["免費入場", "Wi-Fi", "筆電插座區", "冷氣安靜"],
     "schedule": {
       "weekday": { "open": "08:30", "close": "21:00" },
@@ -23,6 +24,7 @@
     "lat": 25.03751,
     "lng": 121.58443,
     "hasLiveSeatFeed": true,
+    "studyAreaIds": [3205, 3206],
     "features": ["免費入場", "Wi-Fi", "筆電插座區", "新穎館舍"],
     "schedule": {
       "weekday": { "open": "08:30", "close": "21:00" },
@@ -38,6 +40,7 @@
     "lat": 25.08048,
     "lng": 121.56928,
     "hasLiveSeatFeed": true,
+    "studyAreaIds": [3207],
     "features": ["免費入場", "Wi-Fi", "音樂特色館藏", "安靜自修室"],
     "schedule": {
       "weekday": { "open": "08:30", "close": "21:00" },
@@ -53,6 +56,7 @@
     "lat": 25.14071,
     "lng": 121.49794,
     "hasLiveSeatFeed": true,
+    "studyAreaIds": [3199, 3202, 3204, 3219],
     "features": ["免費入場", "Wi-Fi", "筆電插座區", "高樓視野"],
     "schedule": {
       "weekday": { "open": "08:30", "close": "21:00" },
@@ -68,6 +72,7 @@
     "lat": 25.08843,
     "lng": 121.51867,
     "hasLiveSeatFeed": true,
+    "studyAreaIds": [107],
     "features": ["免費入場", "Wi-Fi", "自修區"],
     "schedule": {
       "weekday": { "open": "08:30", "close": "21:00" },
@@ -83,6 +88,7 @@
     "lat": 24.99124,
     "lng": 121.54261,
     "hasLiveSeatFeed": true,
+    "studyAreaIds": [101, 102],
     "features": ["免費入場", "Wi-Fi", "筆電插座區", "鄰近捷運"],
     "schedule": {
       "weekday": { "open": "08:30", "close": "21:00" },
