@@ -1,0 +1,7 @@
+name = "readspot-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://york870198.github.io,http://localhost:5173,http://127.0.0.1:5173"
+CACHE_TTL_SECONDS = "60"

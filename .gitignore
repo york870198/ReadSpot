@@ -5,3 +5,18 @@ docs/agents/
 .scratch/
 .agents/
 .claude/
+
+# Dependencies, builds, and local secrets
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+worker/.wrangler/
+worker/node_modules/
+*.log
+*.tsbuildinfo
+
+# Docs that should not be published online 
+docs/deliverables/
+

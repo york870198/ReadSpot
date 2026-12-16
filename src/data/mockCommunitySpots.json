@@ -1,0 +1,121 @@
+[
+  {
+    "id": "mock-gongguan-lamp",
+    "name": "溫州街檯燈書房（模擬社群測試點）",
+    "district": "大安區",
+    "address": "臺北市大安區溫州街巷弄（測試座標）",
+    "lat": 25.0205,
+    "lng": 121.5335,
+    "features": ["不限時", "多插座", "Wi-Fi", "低消一杯飲品"],
+    "priceHint": "低消 NT$130（測試資料）",
+    "schedule": {
+      "weekday": { "open": "10:00", "close": "22:30" },
+      "sunMon": { "open": "10:00", "close": "22:00" }
+    },
+    "initialCrowdLevel": "moderate",
+    "initialReportNote": "靠窗吧台還有約 4 個帶插座座位，背景音樂偏輕柔（模擬使用者分享測試資料）",
+    "initialReportOffsetMinutes": 18
+  },
+  {
+    "id": "mock-daan-cedar",
+    "name": "杉木紙頁咖啡（模擬社群測試點）",
+    "district": "大安區",
+    "address": "臺北市大安區瑞安街周邊（測試座標）",
+    "lat": 25.0298,
+    "lng": 121.5401,
+    "features": ["不限時", "多插座", "安靜優先", "Wi-Fi"],
+    "priceHint": "低消 NT$150（測試資料）",
+    "schedule": {
+      "weekday": { "open": "09:30", "close": "21:30" },
+      "sunMon": { "open": "10:00", "close": "20:00" }
+    },
+    "initialCrowdLevel": "quiet",
+    "initialReportNote": "目前約 3 成滿，大長桌每個位置都有雙孔插座（模擬使用者分享測試資料）",
+    "initialReportOffsetMinutes": 12
+  },
+  {
+    "id": "mock-zhongshan-atelier",
+    "name": "赤峰靜讀角落（模擬社群測試點）",
+    "district": "大同區",
+    "address": "臺北市大同區赤峰街周邊（測試座標）",
+    "lat": 25.0544,
+    "lng": 121.5198,
+    "features": ["Wi-Fi", "單人友善", "可預約"],
+    "priceHint": "低消 NT$140（測試資料）",
+    "schedule": {
+      "weekday": { "open": "11:00", "close": "21:00" },
+      "sunMon": { "open": "11:00", "close": "20:30" }
+    },
+    "initialCrowdLevel": "crowded",
+    "initialReportNote": "午後人潮較多，僅剩 2 個無插座雙人桌（模擬使用者分享測試資料）",
+    "initialReportOffsetMinutes": 27
+  },
+  {
+    "id": "mock-songshan-cypress",
+    "name": "民生綠蔭自習咖啡（模擬社群測試點）",
+    "district": "松山區",
+    "address": "臺北市松山區富錦街周邊（測試座標）",
+    "lat": 25.0602,
+    "lng": 121.5568,
+    "features": ["不限時", "多插座", "Wi-Fi", "採光佳"],
+    "priceHint": "低消 NT$160（測試資料）",
+    "schedule": {
+      "weekday": { "open": "09:00", "close": "20:00" },
+      "sunMon": { "open": "09:00", "close": "19:00" }
+    },
+    "initialCrowdLevel": "quiet",
+    "initialReportNote": "非常安靜，適合寫報告或長時間閱讀（模擬使用者分享測試資料）",
+    "initialReportOffsetMinutes": 35
+  },
+  {
+    "id": "mock-xinyi-ink",
+    "name": "永春墨水書桌（模擬社群測試點）",
+    "district": "信義區",
+    "address": "臺北市信義區忠孝東路五段巷弄（測試座標）",
+    "lat": 25.0401,
+    "lng": 121.5778,
+    "features": ["不限時", "多插座", "Wi-Fi", "深夜友善"],
+    "priceHint": "低消 NT$130（測試資料）",
+    "schedule": {
+      "weekday": { "open": "12:00", "close": "23:30" },
+      "sunMon": { "open": "12:00", "close": "23:00" }
+    },
+    "initialCrowdLevel": "moderate",
+    "initialReportNote": "開到深夜，晚間 8 點後仍適合趕稿或準備考試（模擬使用者分享測試資料）",
+    "initialReportOffsetMinutes": 9
+  },
+  {
+    "id": "mock-shilin-river",
+    "name": "士林河畔自修空間（模擬社群測試點）",
+    "district": "士林區",
+    "address": "臺北市士林區中正路周邊（測試座標）",
+    "lat": 25.0918,
+    "lng": 121.5245,
+    "features": ["不限時", "多插座", "Wi-Fi"],
+    "priceHint": "低消 NT$120（測試資料）",
+    "schedule": {
+      "weekday": { "open": "10:00", "close": "21:30" },
+      "sunMon": { "open": "10:00", "close": "21:00" }
+    },
+    "initialCrowdLevel": "quiet",
+    "initialReportNote": "座位間距寬敞，冷氣適中（模擬使用者分享測試資料）",
+    "initialReportOffsetMinutes": 42
+  },
+  {
+    "id": "mock-wenshan-pine",
+    "name": "景美松影咖啡室（模擬社群測試點）",
+    "district": "文山區",
+    "address": "臺北市文山區景興路周邊（測試座標）",
+    "lat": 24.9942,
+    "lng": 121.5432,
+    "features": ["不限時", "多插座", "Wi-Fi", "學生友善"],
+    "priceHint": "低消 NT$110（測試資料）",
+    "schedule": {
+      "weekday": { "open": "09:30", "close": "21:00" },
+      "sunMon": { "open": "10:00", "close": "20:00" }
+    },
+    "initialCrowdLevel": "moderate",
+    "initialReportNote": "半數座位空著，鄰近景美捷運站步行約 4 分鐘（模擬使用者分享測試資料）",
+    "initialReportOffsetMinutes": 22
+  }
+]

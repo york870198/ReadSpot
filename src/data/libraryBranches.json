@@ -1,0 +1,152 @@
+[
+  {
+    "id": "tpml-main",
+    "branchKey": "總館",
+    "name": "臺北市立圖書館 總館",
+    "district": "大安區",
+    "address": "臺北市大安區建國南路二段125號",
+    "lat": 25.02914,
+    "lng": 121.53564,
+    "hasLiveSeatFeed": true,
+    "features": ["免費入場", "Wi-Fi", "筆電插座區", "冷氣安靜"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-guangci",
+    "branchKey": "廣慈分館",
+    "name": "臺北市立圖書館 廣慈分館",
+    "district": "信義區",
+    "address": "臺北市信義區福德街86號3至4樓",
+    "lat": 25.03751,
+    "lng": 121.58443,
+    "hasLiveSeatFeed": true,
+    "features": ["免費入場", "Wi-Fi", "筆電插座區", "新穎館舍"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-xihu",
+    "branchKey": "西湖分館",
+    "name": "臺北市立圖書館 西湖分館",
+    "district": "內湖區",
+    "address": "臺北市內湖區內湖路一段594號",
+    "lat": 25.08048,
+    "lng": 121.56928,
+    "hasLiveSeatFeed": true,
+    "features": ["免費入場", "Wi-Fi", "音樂特色館藏", "安靜自修室"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-daoxiang",
+    "branchKey": "稻香分館",
+    "name": "臺北市立圖書館 稻香分館",
+    "district": "北投區",
+    "address": "臺北市北投區稻香路81號7至9樓",
+    "lat": 25.14071,
+    "lng": 121.49794,
+    "hasLiveSeatFeed": true,
+    "features": ["免費入場", "Wi-Fi", "筆電插座區", "高樓視野"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-shilin",
+    "branchKey": "士林分館",
+    "name": "臺北市立圖書館 士林分館",
+    "district": "士林區",
+    "address": "臺北市士林區福港街151號",
+    "lat": 25.08843,
+    "lng": 121.51867,
+    "hasLiveSeatFeed": true,
+    "features": ["免費入場", "Wi-Fi", "自修區"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-wenshan",
+    "branchKey": "文山分館",
+    "name": "臺北市立圖書館 文山分館",
+    "district": "文山區",
+    "address": "臺北市文山區景美街5巷1號",
+    "lat": 24.99124,
+    "lng": 121.54261,
+    "hasLiveSeatFeed": true,
+    "features": ["免費入場", "Wi-Fi", "筆電插座區", "鄰近捷運"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-daofan",
+    "branchKey": "道藩分館",
+    "name": "臺北市立圖書館 道藩分館",
+    "district": "大安區",
+    "address": "臺北市大安區辛亥路三段11號3樓",
+    "lat": 25.02216,
+    "lng": 121.54771,
+    "hasLiveSeatFeed": false,
+    "features": ["免費入場", "Wi-Fi", "鄰近科技大樓"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-zhonglun",
+    "branchKey": "中崙分館",
+    "name": "臺北市立圖書館 中崙分館",
+    "district": "松山區",
+    "address": "臺北市松山區長安東路二段229號7至10樓",
+    "lat": 25.04804,
+    "lng": 121.54684,
+    "hasLiveSeatFeed": false,
+    "features": ["免費入場", "Wi-Fi", "漫畫特色館藏"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-daan",
+    "branchKey": "大安分館",
+    "name": "臺北市立圖書館 大安分館",
+    "district": "大安區",
+    "address": "臺北市大安區辛亥路三段223號4至5樓",
+    "lat": 25.01993,
+    "lng": 121.55592,
+    "hasLiveSeatFeed": false,
+    "features": ["免費入場", "Wi-Fi", "安靜自修室"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  },
+  {
+    "id": "tpml-minsheng",
+    "branchKey": "民生分館",
+    "name": "臺北市立圖書館 民生分館",
+    "district": "松山區",
+    "address": "臺北市松山區敦化北路199巷5號4至5樓",
+    "lat": 25.05662,
+    "lng": 121.55153,
+    "hasLiveSeatFeed": false,
+    "features": ["免費入場", "Wi-Fi", "民生社區靜巷"],
+    "schedule": {
+      "weekday": { "open": "08:30", "close": "21:00" },
+      "sunMon": { "open": "09:00", "close": "17:00" }
+    }
+  }
+]
