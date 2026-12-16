@@ -1,0 +1,7 @@
+# Agent instructions, skill configs, and local working records
+AGENTS.md
+CLAUDE.md
+docs/agents/
+.scratch/
+.agents/
+.claude/
