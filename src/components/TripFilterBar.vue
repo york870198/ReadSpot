@@ -137,6 +137,7 @@ function onHoursInput(event: Event): void {
               ? 'bg-[#1F5143] text-[#FFFDF9]'
               : 'bg-[#F3EDE2] text-[#4C473E] hover:bg-[#E7DEC9]'
           "
+          :aria-pressed="props.filter.transitPreference === 'youbike'"
           @click="emit('updateFilter', { transitPreference: 'youbike' })"
         >
           <Bike class="h-3.5 w-3.5" />
@@ -150,6 +151,7 @@ function onHoursInput(event: Event): void {
               ? 'bg-[#1F5143] text-[#FFFDF9]'
               : 'bg-[#F3EDE2] text-[#4C473E] hover:bg-[#E7DEC9]'
           "
+          :aria-pressed="props.filter.transitPreference === 'mrt'"
           @click="emit('updateFilter', { transitPreference: 'mrt' })"
         >
           <TrainFront class="h-3.5 w-3.5" />
@@ -172,6 +174,7 @@ function onHoursInput(event: Event): void {
               ? 'border-[#1F5143] bg-[#E8F1ED] text-[#1F5143]'
               : 'border-[#E5DCCB] bg-[#FFFDF9] text-[#5C584F] hover:bg-[#F3EDE2]'
           "
+          :aria-pressed="props.filter.spotScope === option.value"
           @click="emit('updateFilter', { spotScope: option.value })"
         >
           {{ option.label }}

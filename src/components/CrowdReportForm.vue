@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, useId, watch } from 'vue'
 import { CheckCircle2, Info, MessageSquarePlus, ShieldCheck } from 'lucide-vue-next'
 import { MAX_REPORT_NOTE_LENGTH } from '../domain/reportValidation'
 import type { CrowdLevel, CrowdReportInput, CrowdReportValidationResult } from '../domain/types'
@@ -10,6 +10,8 @@ const props = defineProps<{
   onSubmitReport: (spotId: string, input: CrowdReportInput) => CrowdReportValidationResult
 }>()
 
+// The form is mounted twice (docked panel and mobile dialog), so the id must be per instance
+const noteId = useId()
 const crowdLevel = ref<CrowdLevel | ''>('')
 const note = ref('')
 const errors = ref<CrowdReportValidationResult['errors']>({})
@@ -86,6 +88,7 @@ function handleSubmit(): void {
               ? 'border-[#1F5143] bg-[#1F5143] text-[#FFFDF9] shadow-xs'
               : 'border-[#DFD5C3] bg-[#FFFDF9] text-[#1F2421] hover:border-[#1F5143]/50'
           "
+          :aria-pressed="crowdLevel === opt.value"
           @click="crowdLevel = opt.value"
         >
           <div class="text-xs font-semibold">{{ opt.label }}</div>
@@ -105,7 +108,7 @@ function handleSubmit(): void {
     <!-- Optional Note -->
     <div class="mt-3">
       <div class="mb-1 flex items-center justify-between">
-        <label :for="`report-note-${spotId}`" class="text-xs font-medium text-[#4C473E]">
+        <label :for="noteId" class="text-xs font-medium text-[#4C473E]">
           現場補充備註（選填）
         </label>
         <span
@@ -116,7 +119,7 @@ function handleSubmit(): void {
         </span>
       </div>
       <textarea
-        :id="`report-note-${spotId}`"
+        :id="noteId"
         v-model="note"
         rows="2"
         placeholder="例如：9F 靠窗插座區已滿，一般自修桌還有很多空位"

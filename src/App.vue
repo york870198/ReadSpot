@@ -10,7 +10,7 @@ import SpotDetailDrawer from './components/SpotDetailDrawer.vue'
 
 const store = useReadSpotStore()
 const mobileView = ref<'list' | 'map'>('list')
-const mobileDrawerOpen = ref(false)
+const mobileDrawer = ref<HTMLDialogElement | null>(null)
 const mapComponentRef = ref<InstanceType<typeof SpotMap> | null>(null)
 
 let clockTimer: number | undefined
@@ -24,7 +24,8 @@ onBeforeUnmount(() => window.clearInterval(clockTimer))
 
 function handleSelectSpot(spotId: string): void {
   store.selectSpot(spotId)
-  mobileDrawerOpen.value = true
+  // From Tailwind's lg breakpoint up the docked panel shows the details instead
+  if (!window.matchMedia('(min-width: 64rem)').matches) mobileDrawer.value?.showModal()
 }
 
 async function switchMobileView(view: 'list' | 'map'): Promise<void> {
@@ -169,21 +170,21 @@ async function switchMobileView(view: 'list' | 'map'): Promise<void> {
       </div>
     </main>
 
-    <!-- Mobile Bottom Sheet Overlay -->
-    <div
-      v-if="mobileDrawerOpen && store.selectedEnrichedSpot"
-      class="fixed inset-0 z-50 flex items-end bg-[#1F2421]/45 backdrop-blur-[1px] lg:hidden"
-      @click.self="mobileDrawerOpen = false"
+    <!-- Mobile Bottom Sheet: native dialog gives Esc, focus trap and focus return -->
+    <dialog
+      ref="mobileDrawer"
+      aria-label="點位詳情與現場回報"
+      class="mt-auto h-[84vh] max-h-none w-full max-w-none overflow-hidden bg-transparent backdrop:bg-[#1F2421]/45 backdrop:backdrop-blur-[1px]"
+      @click.self="mobileDrawer?.close()"
     >
-      <div class="h-[84vh] w-full">
-        <SpotDetailDrawer
-          :item="store.selectedEnrichedSpot"
-          :on-submit-report="store.submitCrowdReport"
-          :show-close-button="true"
-          @close="mobileDrawerOpen = false"
-        />
-      </div>
-    </div>
+      <SpotDetailDrawer
+        v-if="store.selectedEnrichedSpot"
+        :item="store.selectedEnrichedSpot"
+        :on-submit-report="store.submitCrowdReport"
+        :show-close-button="true"
+        @close="mobileDrawer?.close()"
+      />
+    </dialog>
 
     <!-- Transparent Attribution Footer -->
     <footer class="border-t border-[#E2D8C5] bg-[#FAF6EE] px-4 py-4 text-center text-[11px] text-[#6C665B]">
